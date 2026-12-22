@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#e3e9e4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10231d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffc931" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211c08" media="(prefers-color-scheme: dark)">
 <title>David Mat</title>
 <meta name="description" content="David Mat is a data architect at Telenet Group, and the maker of Ink &amp; Wit.">
 <link rel="canonical" href="https://davidmat.com/">
@@ -13,34 +13,43 @@
 <meta property="og:description" content="Data architect at Telenet Group, and the maker of Ink &amp; Wit.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://davidmat.com/">
-<link rel="preload" href="fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-<header class="intro">
+<header class="layer intro">
   <h1>David Mat</h1>
-  <p class="lead">I’m a data architect at <a href="https://www2.telenet.be/nl/corporate/home.html">Telenet Group</a>. I build cloud-native data platforms on AWS and Snowflake, with lakehouses based on Apache Iceberg.</p>
+  <div class="intro-details">
+    <p class="lead">Data architect at Telenet Group, and maker of ink &amp; wit, a personal library for what you read.</p>
+    <address>
+      <span>davidmat [at] gmail</span>
+      <a href="https://www.linkedin.com/in/davidmat">LinkedIn</a>
+      <a href="https://github.com/davidmat">GitHub</a>
+    </address>
+  </div>
 </header>
 
 <main>
-  <section aria-labelledby="projects">
+  <section class="layer projects" aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
 
     <article class="inkwit" aria-labelledby="inkwit">
       <div class="inkwit-about">
         <h3 id="inkwit">ink &amp; wit</h3>
-        <p class="inkwit-motto">Read widely. Think for yourself.</p>
+        <p class="motto">Read widely. Think for yourself.</p>
         <p>A personal library for the articles, videos, PDFs, repos and tools you want to come back to, kept together with your highlights and notes.</p>
         <p>The reading and thinking stay yours. An AI Librarian does the filing, and compiles what you’ve read into an Encyclopedia where every sentence cites its source.</p>
-        <p>Membership is by invitation.</p>
-        <a class="inkwit-visit" href="https://inkandwit.app">Visit inkandwit.app</a>
+        <div class="visit">
+          <a href="https://inkandwit.app">Visit inkandwit.app</a>
+          <span>Membership is by invitation.</span>
+        </div>
       </div>
 
-      <figure class="inkwit-demo">
+      <figure>
         <div class="sheet">
           <h4>Your Encyclopedia</h4>
-          <p>Kant gave the Enlightenment its motto: have the courage to think for yourself.<a class="cite" href="#passage" aria-label="Source: What is Enlightenment?">1</a></p>
+          <p>Kant gave the Enlightenment its motto: have the courage to think for <span class="keep">yourself.<a class="cite" href="#passage" aria-label="Source: What is Enlightenment?">1</a></span></p>
         </div>
         <div class="sheet">
           <h4>Your highlight</h4>
@@ -53,34 +62,27 @@
       </figure>
     </article>
 
-    <p class="more">You can find most of my other projects on <a href="https://github.com/davidmat">GitHub</a>.</p>
+    <p class="more">Most of my other projects are on <a href="https://github.com/davidmat">GitHub</a>.</p>
   </section>
 
-  <section aria-labelledby="background">
-    <h2 id="background">Background</h2>
-    <dl>
-      <div>
-        <dt>Now</dt>
-        <dd>Data Architect at <a href="https://www2.telenet.be/nl/corporate/home.html">Telenet Group</a></dd>
-      </div>
-      <div>
-        <dt>Before</dt>
-        <dd>Consulting at <a href="https://keyrus.com/be/en/home">Keyrus</a>, <a href="https://www.accenture.com/be-en">Accenture</a> and <a href="https://www.evolane.eu">Evolane</a></dd>
-      </div>
-      <div>
-        <dt>Studied</dt>
-        <dd>IT/Electronics Engineering at <a href="http://iiw.kuleuven.be/english/groupt/">Group T</a>, and General Management at <a href="http://www.vlerick.com/en">Vlerick Management School</a></dd>
-      </div>
-      <div>
-        <dt>Certified</dt>
-        <dd><a href="http://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Solutions Architect – Associate</a> and <a href="https://cloud.google.com/developers/training/exams/">Google Qualified Cloud Platform Developer</a></dd>
-      </div>
-    </dl>
+  <section class="layer work" aria-labelledby="work">
+    <h2 id="work">Work</h2>
+    <p class="now">At <a href="https://www2.telenet.be/nl/corporate/home.html">Telenet Group</a> I’m a data architect. I build cloud-native data platforms on AWS and Snowflake, with lakehouses based on Apache Iceberg.</p>
+    <p>Before that I was a consultant at <a href="https://keyrus.com/be/en/home">Keyrus</a>, <a href="https://www.accenture.com/be-en">Accenture</a> and <a href="https://www.evolane.eu">Evolane</a>.</p>
   </section>
 
-  <section aria-labelledby="contact">
-    <h2 id="contact">Contact</h2>
-    <p class="hello">Say hello via <span class="email">hello [at] davidm [dot] at</span>, or get in touch on <a href="https://www.linkedin.com/in/davidmat">LinkedIn</a>.</p>
+  <section class="layer training" aria-labelledby="training">
+    <h2 id="training">Studies and certifications</h2>
+    <div class="columns">
+      <ul>
+        <li>IT/Electronics Engineering, <a href="http://iiw.kuleuven.be/english/groupt/">Group T</a></li>
+        <li>General Management, <a href="http://www.vlerick.com/en">Vlerick Management School</a></li>
+      </ul>
+      <ul>
+        <li><a href="http://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Solutions Architect – Associate</a></li>
+        <li><a href="https://cloud.google.com/developers/training/exams/">Google Qualified Cloud Platform Developer</a></li>
+      </ul>
+    </div>
   </section>
 </main>
 </body>

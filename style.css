@@ -1,10 +1,11 @@
 @font-face {
-  font-family: "Familjen Grotesk";
-  src: url("fonts/familjen-grotesk-latin-wght-normal.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-display: swap;
 }
-/* Spectral is used only inside the Ink & Wit panel, to match its own branding. */
+/* Spectral is used only inside the Ink & Wit layer, to match its own branding. */
 @font-face {
   font-family: "Spectral";
   src: url("fonts/spectral-latin-400-normal.woff2") format("woff2");
@@ -25,17 +26,28 @@
   font-display: swap;
 }
 
+/*
+ * The page is a stack of layers on a yellow ground. Each layer starts one step
+ * further in than the one above it, from most to least important.
+ */
 :root {
-  --ground: #e3e9e4;
-  --ink: #12352b;
-  --ink-soft: #486459;
-  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --ground: #ffc931;
+  --on-ground: #1c1a14;
+  --work: #fff;
+  --on-work: #1c1a14;
+  --training: #1c1a14;
+  --pad: clamp(20px, 5vw, 72px);
+  --step: clamp(10px, 5vw, 72px);
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Spectral", Georgia, serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: #10231d;
-    --ink: #dfeae3;
-    --ink-soft: #9db5aa;
+    --ground: #211c08;
+    --on-ground: #ffc931;
+    --work: #353020;
+    --on-work: #fff;
+    --training: #0f0d05;
   }
 }
 
@@ -47,12 +59,16 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 body {
-  max-width: 78rem;
-  margin-inline: auto;
-  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(3rem, 8vw, 6rem);
   background: var(--ground);
-  color: var(--ink);
-  font: 400 1.125rem/1.5 "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  color: var(--on-ground);
+  font: 400 1.125rem/1.5 var(--sans);
+}
+p {
+  text-wrap: pretty;
+}
+ul {
+  padding: 0;
+  list-style: none;
 }
 a {
   color: inherit;
@@ -67,120 +83,158 @@ a:hover {
   outline-offset: 3px;
 }
 
-/* Introduction */
-h1 {
-  margin-left: -0.05em;
-  font-size: clamp(4rem, 17.5vw, 15rem);
-  font-weight: 700;
-  line-height: 0.86;
-  letter-spacing: -0.045em;
-}
-.lead {
-  max-width: 34em;
-  margin-top: clamp(1.75rem, 4vw, 3.25rem);
-  font-size: clamp(1.375rem, 2.6vw, 2rem);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
-}
-
-/* Sections */
-section {
-  margin-top: clamp(4rem, 9vw, 7.5rem);
+.layer {
+  padding: clamp(32px, 5vw, 72px) var(--pad);
 }
 h2 {
-  margin-bottom: 1.25rem;
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-  font-weight: 700;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 750;
+  font-stretch: 112%;
   line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-.more {
-  margin-top: 1.5rem;
+  letter-spacing: -0.02em;
 }
 
-/* Ink & Wit, in its own colours */
-.inkwit {
-  --plate: #2f5ae0;
-  --paper: #f7f3ea;
-  --blue: #1f3fb0;
-  --pink: #ff7fb6;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-  padding: clamp(1.5rem, 5vw, 4rem);
-  /* The halftone fades out behind the text. */
-  background:
-    linear-gradient(to right, var(--plate) 45%, transparent),
-    radial-gradient(#ffffff40 1px, transparent 1.3px) 0 0 / 7px 7px,
-    var(--plate);
-  color: #fff;
+/* Who and how to reach me */
+.intro {
+  padding-block: clamp(28px, 4vw, 56px) clamp(48px, 7vw, 104px);
 }
-.inkwit h3 {
-  font: 800 clamp(3.25rem, 7.4vw, 6rem)/0.9 "Spectral", Georgia, serif;
-  letter-spacing: -0.03em;
-  text-shadow: 0.025em 0.025em 0 var(--pink);
+h1 {
+  margin-left: -0.04em;
+  font-size: clamp(3.25rem, 14.6vw, 17rem);
+  font-weight: 850;
+  font-stretch: 122%;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
   white-space: nowrap;
 }
-.inkwit-motto {
-  margin: 0.9rem 0 1.5rem;
-  font: italic 400 1.5rem/1.3 "Spectral", Georgia, serif;
+.intro-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px 72px;
+  margin-top: clamp(28px, 4vw, 56px);
 }
-.inkwit-about p + p:not(.inkwit-motto) {
-  max-width: 34em;
+.lead {
+  flex: 1 1 420px;
+  max-width: 16.5em;
+  font-size: clamp(1.5rem, 2.9vw, 2.625rem);
+  font-weight: 550;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
 }
-.inkwit-about p:not(.inkwit-motto) + p {
-  margin-top: 0.9rem;
+address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6em;
+  font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
+  font-style: normal;
+  font-weight: 550;
+  line-height: 1.3;
 }
-.inkwit-visit {
-  display: inline-block;
-  margin-top: 1.75rem;
-  padding: 0.65rem 1.4rem;
-  border-radius: 2rem;
+
+/* Projects, in Ink & Wit's own colours */
+.projects {
+  --paper: #f7f3ea;
+  --blue: #1f3fb0;
+  --reading: #1a2f80;
+  --pink: #ff7fb6;
+  --night: #10163a;
+  margin-left: var(--step);
+  background: #2f5ae0;
+  color: #fff;
+}
+.inkwit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px 72px;
+  margin-top: clamp(24px, 3.5vw, 48px);
+}
+.inkwit-about {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+.inkwit-about p {
+  max-width: 540px;
+  margin-top: 14px;
+}
+h3 {
+  font: 800 clamp(3.5rem, 8.6vw, 8rem)/0.85 var(--serif);
+  letter-spacing: -0.03em;
+  text-shadow: 0.025em 0.02em 0 var(--pink);
+  white-space: nowrap;
+}
+.inkwit-about .motto {
+  margin-block: 24px;
+  font: italic 400 clamp(1.3125rem, 2vw, 1.75rem)/1.3 var(--serif);
+}
+.visit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 28px;
+}
+.visit a {
+  padding: 12px 24px;
+  border-radius: 999px;
   background: var(--pink);
-  color: #10163a;
+  color: var(--night);
   font-weight: 700;
   text-decoration: none;
 }
-.inkwit-visit:hover {
+.visit a:hover {
   background: #fff;
 }
+.more {
+  margin-top: clamp(32px, 4vw, 56px);
+}
 
+/* A small example of an Encyclopedia sentence and its source */
+figure {
+  --inset: clamp(12px, 3vw, 40px);
+  flex: 1 1 340px;
+  max-width: 640px;
+  min-width: 0;
+}
 .sheet {
-  padding: 1.25rem 1.5rem 1.4rem;
+  padding: 20px 24px;
   border: 2px solid var(--blue);
-  border-radius: 1rem;
+  border-radius: 14px;
   background: var(--paper);
-  color: #1a2f80;
-  box-shadow: 6px 6px 0 #10163a;
-  font: 400 1.1875rem/1.5 "Spectral", Georgia, serif;
+  color: var(--reading);
+  box-shadow: 5px 5px 0 var(--night);
+  font: 400 1.1875rem/1.5 var(--serif);
 }
 .sheet + .sheet {
-  margin: 1.25rem 0 0 clamp(1rem, 4vw, 3rem);
+  margin: 20px 0 0 var(--inset);
 }
 .sheet h4 {
-  margin-bottom: 0.4rem;
-  font: 700 0.9375rem/1.4 "Familjen Grotesk", sans-serif;
+  margin-bottom: 6px;
+  font: 700 0.9375rem/1.4 var(--sans);
 }
 .sheet .source {
-  margin-top: 0.6rem;
-  font: 400 0.9375rem/1.4 "Familjen Grotesk", sans-serif;
+  margin-top: 8px;
+  font: 400 0.9375rem/1.4 var(--sans);
+}
+.keep {
+  white-space: nowrap;
 }
 .cite {
   display: inline-grid;
   place-items: center;
-  min-width: 1.5rem;
-  height: 1.5rem;
+  width: 24px;
+  height: 24px;
   margin-left: 0.35rem;
-  border-radius: 0.75rem;
+  border-radius: 12px;
   background: var(--blue);
   color: #fff;
-  font: 700 0.875rem/1 "Familjen Grotesk", sans-serif;
+  font: 700 0.875rem/1 var(--sans);
   text-decoration: none;
 }
 mark {
-  padding: 0.1em 0;
+  padding-block: 0.1em;
   background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 0.22em no-repeat;
   color: inherit;
   -webkit-box-decoration-break: clone;
@@ -190,66 +244,62 @@ mark {
 }
 /* Following the citation fills in the passage it points to. */
 mark:target,
-.inkwit-demo:has(.cite:hover, .cite:focus-visible) mark {
+figure:has(.cite:hover, .cite:focus-visible) mark {
   background-size: 100% 100%;
 }
 figcaption {
-  width: fit-content;
-  margin-top: 1.25rem;
-  padding: 0.25rem 0.5rem;
-  margin-left: calc(clamp(1rem, 4vw, 3rem) - 0.5rem);
-  background: var(--plate);
+  margin: 20px 0 0 var(--inset);
   font-size: 1rem;
 }
 
-/* Background */
-dl > div {
-  display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
-  gap: 0.25rem 1.5rem;
-  max-width: 54rem;
+/* Work */
+.work {
+  margin-left: calc(2 * var(--step));
+  background: var(--work);
+  color: var(--on-work);
 }
-dl > div + div {
-  margin-top: 1rem;
+.work p {
+  max-width: 800px;
+  margin-top: 20px;
 }
-dt {
-  color: var(--ink-soft);
-}
-
-.hello {
-  font-size: clamp(1.375rem, 2.6vw, 2rem);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-.email {
-  font-weight: 700;
+.work .now {
+  font-size: clamp(1.25rem, 2vw, 1.6875rem);
+  line-height: 1.35;
 }
 
-@media (max-width: 52rem) {
-  .inkwit {
-    grid-template-columns: minmax(0, 1fr);
-    margin-inline: calc(-1 * var(--gutter));
-    padding: 2.5rem var(--gutter) 3rem;
-    background:
-      linear-gradient(to bottom, var(--plate) 45%, transparent),
-      radial-gradient(#ffffff40 1px, transparent 1.3px) 0 0 / 7px 7px,
-      var(--plate);
-  }
+/* Studies and certifications */
+.training {
+  margin-left: calc(3 * var(--step));
+  padding-block: clamp(28px, 3.5vw, 48px) clamp(40px, 5vw, 72px);
+  background: var(--training);
+  color: #fff;
+  font-size: 1rem;
 }
-@media (max-width: 34rem) {
-  dl > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.training h2 {
+  font-size: 1.375rem;
 }
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 64px;
+  margin-top: 16px;
+}
+.columns ul {
+  flex: 1 1 260px;
+}
+.columns li + li {
+  margin-top: 8px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   mark {
     transition: none;
   }
 }
 @media print {
-  :root {
-    --ground: #fff;
-    --ink: #000;
-    --ink-soft: #000;
+  .layer {
+    margin-left: 0;
+    background: none;
+    color: #000;
   }
 }
