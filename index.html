@@ -1,33 +1,87 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<link rel="stylesheet" typce="text/css" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e3e9e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10231d" media="(prefers-color-scheme: dark)">
 <title>David Mat</title>
+<meta name="description" content="David Mat is a data architect at Telenet Group, and the maker of Ink &amp; Wit.">
+<link rel="canonical" href="https://davidmat.com/">
+<meta property="og:title" content="David Mat">
+<meta property="og:description" content="Data architect at Telenet Group, and the maker of Ink &amp; Wit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://davidmat.com/">
+<link rel="preload" href="fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-<h1>David Mat</h1>
+<header class="intro">
+  <h1>David Mat</h1>
+  <p class="lead">I’m a data architect at <a href="https://www2.telenet.be/nl/corporate/home.html">Telenet Group</a>. I build cloud-native data platforms on AWS and Snowflake, with lakehouses based on Apache Iceberg.</p>
+</header>
 
-<p>Data Architect at <a href="https://www2.telenet.be/nl/corporate/home.html">Telenet Group</a>.</p>
-<p>Previously consulting at <a href="https://keyrus.com/be/en/home">Keyrus</a>, <a href="https://www.accenture.com/be-en">Accenture</a> and <a href="https://www.evolane.eu">Evolane</a>.</p>
-<p>Studied IT/Electronics Engineering at <a href="http://iiw.kuleuven.be/english/groupt/">Group T</a> &amp; General Management at <a href="http://www.vlerick.com/en">Vlerick Management School</a>.</p> 
-<p>Certified <a href="http://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Solutions Architect - Associate</a> &amp;  <a href="https://cloud.google.com/developers/training/exams/">Google Qualified Cloud Platform Developer</a>.</p>
+<main>
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
 
-<h1>Contact</h1>
+    <article class="inkwit" aria-labelledby="inkwit">
+      <div class="inkwit-about">
+        <h3 id="inkwit">ink &amp; wit</h3>
+        <p class="inkwit-motto">Read widely. Think for yourself.</p>
+        <p>A personal library for the articles, videos, PDFs, repos and tools you want to come back to, kept together with your highlights and notes.</p>
+        <p>The reading and thinking stay yours. An AI Librarian does the filing, and compiles what you’ve read into an Encyclopedia where every sentence cites its source.</p>
+        <p>Membership is by invitation.</p>
+        <a class="inkwit-visit" href="https://inkandwit.app">Visit inkandwit.app</a>
+      </div>
 
-<p>Say hello via <i>hello [at] davidm [dot] at</i>, or get in touch on <a href="www.linkedin.com/in/davidmat">LinkedIn</a>.</p>
+      <figure class="inkwit-demo">
+        <div class="sheet">
+          <h4>Your Encyclopedia</h4>
+          <p>Kant gave the Enlightenment its motto: have the courage to think for yourself.<a class="cite" href="#passage" aria-label="Source: What is Enlightenment?">1</a></p>
+        </div>
+        <div class="sheet">
+          <h4>Your highlight</h4>
+          <blockquote>
+            <p><mark id="passage">Sapere aude! Have courage to use your own understanding!</mark> That is the motto of enlightenment.</p>
+          </blockquote>
+          <p class="source">Immanuel Kant, <cite>What is Enlightenment?</cite>, 1784</p>
+        </div>
+        <figcaption>An example: select the 1 to see where the sentence came from.</figcaption>
+      </figure>
+    </article>
 
-<!--
-<h1>Social</h1>
+    <p class="more">You can find most of my other projects on <a href="https://github.com/davidmat">GitHub</a>.</p>
+  </section>
 
-<p>I’m regularly on <a href="https://twitter.com/davidmat">Twitter</a>, <a href="https://www.instagram.com/davidmat">Instagram</a> &amp; <a href="https://be.linkedin.com/in/davidmat">LinkedIn</a>.
--->
+  <section aria-labelledby="background">
+    <h2 id="background">Background</h2>
+    <dl>
+      <div>
+        <dt>Now</dt>
+        <dd>Data Architect at <a href="https://www2.telenet.be/nl/corporate/home.html">Telenet Group</a></dd>
+      </div>
+      <div>
+        <dt>Before</dt>
+        <dd>Consulting at <a href="https://keyrus.com/be/en/home">Keyrus</a>, <a href="https://www.accenture.com/be-en">Accenture</a> and <a href="https://www.evolane.eu">Evolane</a></dd>
+      </div>
+      <div>
+        <dt>Studied</dt>
+        <dd>IT/Electronics Engineering at <a href="http://iiw.kuleuven.be/english/groupt/">Group T</a>, and General Management at <a href="http://www.vlerick.com/en">Vlerick Management School</a></dd>
+      </div>
+      <div>
+        <dt>Certified</dt>
+        <dd><a href="http://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Solutions Architect – Associate</a> and <a href="https://cloud.google.com/developers/training/exams/">Google Qualified Cloud Platform Developer</a></dd>
+      </div>
+    </dl>
+  </section>
 
-<h1>Personal Projects</h1>
-
-<p>You can find most of them on <a href="https://github.com/davidmat">Github</a>.</p>
-
+  <section aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <p class="hello">Say hello via <span class="email">hello [at] davidm [dot] at</span>, or get in touch on <a href="https://www.linkedin.com/in/davidmat">LinkedIn</a>.</p>
+  </section>
+</main>
 </body>
 </html>
