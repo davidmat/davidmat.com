@@ -4,86 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffc931" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#211c08" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101613" media="(prefers-color-scheme: dark)">
 <title>David Mat</title>
-<meta name="description" content="David Mat is a data architect at Telenet Group, and the maker of Ink &amp; Wit.">
+<meta name="description" content="David Mat is a data architect at Telenet Group, and the maker of ink &amp; wit.">
 <link rel="canonical" href="https://davidmat.com/">
 <meta property="og:title" content="David Mat">
-<meta property="og:description" content="Data architect at Telenet Group, and the maker of Ink &amp; Wit.">
+<meta property="og:description" content="Data architect at Telenet Group, and the maker of ink &amp; wit.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://davidmat.com/">
-<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<!-- Text only folds when the script can unfold it again. -->
+<script>document.documentElement.classList.add('js')</script>
+<script src="unfold.js" defer></script>
 </head>
 
 <body>
-<header class="layer intro">
-  <h1>David Mat</h1>
-  <div class="intro-details">
-    <p class="lead">Data architect at Telenet Group, and maker of ink &amp; wit, a personal library for what you read.</p>
-    <address>
-      <span>davidmat [at] gmail</span>
-      <a href="https://www.linkedin.com/in/davidmat">LinkedIn</a>
-      <a href="https://github.com/davidmat">GitHub</a>
-    </address>
-  </div>
-</header>
-
 <main>
-  <section class="layer projects" aria-labelledby="projects">
-    <h2 id="projects">Projects</h2>
+  <h1>David Mat</h1>
 
-    <article class="inkwit" aria-labelledby="inkwit">
-      <div class="inkwit-about">
-        <h3 id="inkwit">ink &amp; wit</h3>
-        <p class="motto">Read widely. Think for yourself.</p>
-        <p>A personal library for the articles, videos, PDFs, repos and tools you want to come back to, kept together with your highlights and notes.</p>
-        <p>The reading and thinking stay yours. An AI Librarian does the filing, and compiles what you’ve read into an Encyclopedia where every sentence cites its source.</p>
-        <div class="visit">
-          <a href="https://inkandwit.app">Visit inkandwit.app</a>
-          <span>Membership is by invitation.</span>
-        </div>
-      </div>
+  <p>I’m a data architect at <a href="https://www2.telenet.be/nl/corporate/home.html">Telenet Group</a>, where I build <a class="fold" role="button" href="#platforms" aria-expanded="false" aria-controls="platforms">cloud-native data platforms</a><span class="more" id="platforms"> on AWS and Snowflake, with lakehouses based on Apache Iceberg</span>. Before that I was <a class="fold" role="button" href="#consulting" aria-expanded="false" aria-controls="consulting">a consultant</a><span class="more" id="consulting"> at <a href="https://keyrus.com/be/en/home">Keyrus</a>, <a href="https://www.accenture.com/be-en">Accenture</a> and <a href="https://www.evolane.eu">Evolane</a></span>.</p>
 
-      <figure>
-        <div class="sheet">
-          <h4>Your Encyclopedia</h4>
-          <p>Kant gave the Enlightenment its motto: have the courage to think for <span class="keep">yourself.<a class="cite" href="#passage" aria-label="Source: What is Enlightenment?">1</a></span></p>
-        </div>
-        <div class="sheet">
-          <h4>Your highlight</h4>
-          <blockquote>
-            <p><mark id="passage">Sapere aude! Have courage to use your own understanding!</mark> That is the motto of enlightenment.</p>
-          </blockquote>
-          <p class="source">Immanuel Kant, <cite>What is Enlightenment?</cite>, 1784</p>
-        </div>
-        <figcaption>An example: select the 1 to see where the sentence came from.</figcaption>
-      </figure>
-    </article>
+  <p>My main project is <a class="fold" role="button" href="#inkwit" aria-expanded="true" aria-controls="inkwit">ink &amp; wit</a><span class="more" id="inkwit">, a personal library for what you want to come back to. You read, highlight and think; an AI Librarian does the filing, and writes an Encyclopedia where every sentence cites its source</span>. Membership is by invitation, at <a href="https://inkandwit.app">inkandwit.app</a>. Most of my other projects are on <a href="https://github.com/davidmat">GitHub</a>.</p>
 
-    <p class="more">Most of my other projects are on <a href="https://github.com/davidmat">GitHub</a>.</p>
-  </section>
+  <p>Write to me at <span class="email">davidmat [at] gmail</span>, or find me on <a href="https://www.linkedin.com/in/davidmat">LinkedIn</a>. I studied <a class="fold" role="button" href="#studies" aria-expanded="false" aria-controls="studies">engineering and management</a><span class="more" id="studies">: IT/Electronics Engineering at <a href="http://iiw.kuleuven.be/english/groupt/">Group&nbsp;T</a> and General Management at <a href="http://www.vlerick.com/en">Vlerick Management School</a>, plus certifications as <a href="http://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Solutions Architect – Associate</a> and <a href="https://cloud.google.com/developers/training/exams/">Google Qualified Cloud Platform Developer</a></span>.</p>
 
-  <section class="layer work" aria-labelledby="work">
-    <h2 id="work">Work</h2>
-    <p class="now">At <a href="https://www2.telenet.be/nl/corporate/home.html">Telenet Group</a> I’m a data architect. I build cloud-native data platforms on AWS and Snowflake, with lakehouses based on Apache Iceberg.</p>
-    <p>Before that I was a consultant at <a href="https://keyrus.com/be/en/home">Keyrus</a>, <a href="https://www.accenture.com/be-en">Accenture</a> and <a href="https://www.evolane.eu">Evolane</a>.</p>
-  </section>
-
-  <section class="layer training" aria-labelledby="training">
-    <h2 id="training">Studies and certifications</h2>
-    <div class="columns">
-      <ul>
-        <li>IT/Electronics Engineering, <a href="http://iiw.kuleuven.be/english/groupt/">Group T</a></li>
-        <li>General Management, <a href="http://www.vlerick.com/en">Vlerick Management School</a></li>
-      </ul>
-      <ul>
-        <li><a href="http://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Solutions Architect – Associate</a></li>
-        <li><a href="https://cloud.google.com/developers/training/exams/">Google Qualified Cloud Platform Developer</a></li>
-      </ul>
-    </div>
-  </section>
+  <button type="button" class="all">Show everything</button>
 </main>
 </body>
 </html>

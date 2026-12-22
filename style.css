@@ -1,53 +1,25 @@
+/* Newsreader, cut to Latin at one optical size, weights 400 to 600. */
 @font-face {
-  font-family: "Archivo";
-  src: url("fonts/archivo-latin-wdth-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-}
-/* Spectral is used only inside the Ink & Wit layer, to match its own branding. */
-@font-face {
-  font-family: "Spectral";
-  src: url("fonts/spectral-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Spectral";
-  src: url("fonts/spectral-latin-400-italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Spectral";
-  src: url("fonts/spectral-latin-800-normal.woff2") format("woff2");
-  font-weight: 800;
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin.woff2") format("woff2");
+  font-weight: 400 600;
   font-display: swap;
 }
 
-/*
- * The page is a stack of layers on a yellow ground. Each layer starts one step
- * further in than the one above it, from most to least important.
- */
 :root {
-  --ground: #ffc931;
-  --on-ground: #1c1a14;
-  --work: #fff;
-  --on-work: #1c1a14;
-  --training: #1c1a14;
-  --pad: clamp(20px, 5vw, 72px);
-  --step: clamp(10px, 5vw, 72px);
-  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --serif: "Spectral", Georgia, serif;
+  --ground: #fff;
+  --ink: #111;
+  --fold: #c9ecd6;
+  --fold-hover: #aee0c1;
+  --more: #1f6b45;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: #211c08;
-    --on-ground: #ffc931;
-    --work: #353020;
-    --on-work: #fff;
-    --training: #0f0d05;
+    --ground: #101613;
+    --ink: #eef3ef;
+    --fold: #1f5239;
+    --fold-hover: #2a6a4b;
+    --more: #93d8b0;
   }
 }
 
@@ -60,246 +32,95 @@ html {
 }
 body {
   background: var(--ground);
-  color: var(--on-ground);
-  font: 400 1.125rem/1.5 var(--sans);
+  color: var(--ink);
+  font: 400 clamp(1.5625rem, 2.75vw, 2.5rem)/1.36 "Newsreader", Georgia, serif;
+  letter-spacing: -0.012em;
+}
+main {
+  max-width: calc(1060px + 2 * clamp(22px, 9vw, 136px));
+  padding: clamp(28px, 6.5vw, 96px) clamp(22px, 9vw, 136px);
+}
+h1 {
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
 }
 p {
+  margin-top: 0.85em;
   text-wrap: pretty;
-}
-ul {
-  padding: 0;
-  list-style: none;
 }
 a {
   color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.14em;
 }
 a:hover {
   text-decoration-thickness: 3px;
 }
+.email {
+  white-space: nowrap;
+}
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--more);
   outline-offset: 3px;
 }
 
-.layer {
-  padding: clamp(32px, 5vw, 72px) var(--pad);
-}
-h2 {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 750;
-  font-stretch: 112%;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-/* Who and how to reach me */
-.intro {
-  padding-block: clamp(28px, 4vw, 56px) clamp(48px, 7vw, 104px);
-}
-h1 {
-  margin-left: -0.04em;
-  font-size: clamp(3.25rem, 14.6vw, 17rem);
-  font-weight: 850;
-  font-stretch: 122%;
-  line-height: 0.88;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-}
-.intro-details {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 32px 72px;
-  margin-top: clamp(28px, 4vw, 56px);
-}
-.lead {
-  flex: 1 1 420px;
-  max-width: 16.5em;
-  font-size: clamp(1.5rem, 2.9vw, 2.625rem);
-  font-weight: 550;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-}
-address {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.6em;
-  font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
-  font-style: normal;
-  font-weight: 550;
-  line-height: 1.3;
-}
-
-/* Projects, in Ink & Wit's own colours */
-.projects {
-  --paper: #f7f3ea;
-  --blue: #1f3fb0;
-  --reading: #1a2f80;
-  --pink: #ff7fb6;
-  --night: #10163a;
-  margin-left: var(--step);
-  background: #2f5ae0;
-  color: #fff;
-}
-.inkwit {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 48px 72px;
-  margin-top: clamp(24px, 3.5vw, 48px);
-}
-.inkwit-about {
-  flex: 1 1 380px;
-  min-width: 0;
-}
-.inkwit-about p {
-  max-width: 540px;
-  margin-top: 14px;
-}
-h3 {
-  font: 800 clamp(3.5rem, 8.6vw, 8rem)/0.85 var(--serif);
-  letter-spacing: -0.03em;
-  text-shadow: 0.025em 0.02em 0 var(--pink);
-  white-space: nowrap;
-}
-.inkwit-about .motto {
-  margin-block: 24px;
-  font: italic 400 clamp(1.3125rem, 2vw, 1.75rem)/1.3 var(--serif);
-}
-.visit {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 20px;
-  margin-top: 28px;
-}
-.visit a {
-  padding: 12px 24px;
-  border-radius: 999px;
-  background: var(--pink);
-  color: var(--night);
-  font-weight: 700;
+/* A highlighted phrase opens the text that follows it. */
+.fold {
+  margin-inline: -0.04em;
+  padding: 0 0.12em;
+  border-radius: 0.14em;
+  background: var(--fold);
   text-decoration: none;
-}
-.visit a:hover {
-  background: #fff;
-}
-.more {
-  margin-top: clamp(32px, 4vw, 56px);
-}
-
-/* A small example of an Encyclopedia sentence and its source */
-figure {
-  --inset: clamp(12px, 3vw, 40px);
-  flex: 1 1 340px;
-  max-width: 640px;
-  min-width: 0;
-}
-.sheet {
-  padding: 20px 24px;
-  border: 2px solid var(--blue);
-  border-radius: 14px;
-  background: var(--paper);
-  color: var(--reading);
-  box-shadow: 5px 5px 0 var(--night);
-  font: 400 1.1875rem/1.5 var(--serif);
-}
-.sheet + .sheet {
-  margin: 20px 0 0 var(--inset);
-}
-.sheet h4 {
-  margin-bottom: 6px;
-  font: 700 0.9375rem/1.4 var(--sans);
-}
-.sheet .source {
-  margin-top: 8px;
-  font: 400 0.9375rem/1.4 var(--sans);
-}
-.keep {
-  white-space: nowrap;
-}
-.cite {
-  display: inline-grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin-left: 0.35rem;
-  border-radius: 12px;
-  background: var(--blue);
-  color: #fff;
-  font: 700 0.875rem/1 var(--sans);
-  text-decoration: none;
-}
-mark {
-  padding-block: 0.1em;
-  background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 0.22em no-repeat;
-  color: inherit;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  scroll-margin-block: 40vh;
-  transition: background-size 0.25s ease-out;
 }
-/* Following the citation fills in the passage it points to. */
-mark:target,
-figure:has(.cite:hover, .cite:focus-visible) mark {
-  background-size: 100% 100%;
+.fold:hover {
+  background: var(--fold-hover);
 }
-figcaption {
-  margin: 20px 0 0 var(--inset);
-  font-size: 1rem;
+.more {
+  color: var(--more);
 }
-
-/* Work */
-.work {
-  margin-left: calc(2 * var(--step));
-  background: var(--work);
-  color: var(--on-work);
+.js .fold[aria-expanded="false"] + .more {
+  display: none;
 }
-.work p {
-  max-width: 800px;
-  margin-top: 20px;
-}
-.work .now {
-  font-size: clamp(1.25rem, 2vw, 1.6875rem);
-  line-height: 1.35;
-}
-
-/* Studies and certifications */
-.training {
-  margin-left: calc(3 * var(--step));
-  padding-block: clamp(28px, 3.5vw, 48px) clamp(40px, 5vw, 72px);
-  background: var(--training);
-  color: #fff;
-  font-size: 1rem;
-}
-.training h2 {
-  font-size: 1.375rem;
-}
-.columns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px 64px;
-  margin-top: 16px;
-}
-.columns ul {
-  flex: 1 1 260px;
-}
-.columns li + li {
-  margin-top: 8px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  mark {
-    transition: none;
+@media (prefers-reduced-motion: no-preference) {
+  .js .more {
+    animation: unfold 0.35s ease-out;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+    }
   }
 }
+
+.all {
+  min-height: 44px;
+  margin-top: 1.6em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--more);
+  font: inherit;
+  font-size: 1.125rem;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+html:not(.js) .all {
+  display: none;
+}
+html:not(.js) .fold {
+  background: none;
+}
+
 @media print {
-  .layer {
-    margin-left: 0;
-    background: none;
-    color: #000;
+  .js .fold[aria-expanded="false"] + .more {
+    display: inline;
+  }
+  .all {
+    display: none;
   }
 }
